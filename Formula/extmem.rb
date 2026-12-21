@@ -5,8 +5,11 @@ class Extmem < Formula
   version "0.1.3"
   sha256 "56c785e43b31a3908282814876f3e7a3079d8ff0f8dc6b682254e824dd2e8bc3"
   license :cannot_represent
+  revision 1
 
-  depends_on "node"
+  depends_on "bun"
+  depends_on "sqlite"
+  depends_on "node" => :build
   depends_on "pnpm" => :build
   depends_on "python@3.13" => :build
 
@@ -19,7 +22,7 @@ class Extmem < Formula
     chmod 0555, libexec/"dist/cli.js"
     (bin/"extmem").write <<~SH
       #!/bin/sh
-      exec "#{Formula["node"].opt_bin}/node" "#{opt_libexec}/dist/cli.js" "$@"
+      exec "#{Formula["bun"].opt_bin}/bun" "#{opt_libexec}/dist/cli.js" "$@"
     SH
     chmod 0555, bin/"extmem"
   end
